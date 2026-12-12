@@ -1,0 +1,99 @@
+{
+  "name": "TelecomRetention",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Contracts",
+        "columns": [
+          {
+            "name": "Contract",
+            "dataType": "string",
+            "sourceColumn": "Contract",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customers value",
+            "dataType": "int64",
+            "sourceColumn": "Customers value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Churned value",
+            "dataType": "int64",
+            "sourceColumn": "Churned value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Charge cents",
+            "dataType": "int64",
+            "sourceColumn": "Charge cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Churned charge cents",
+            "dataType": "int64",
+            "sourceColumn": "Churned charge cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Contracts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"NYyxCoAwDER/RTpHSNqkTT9CXNxKB4eCixZEEP/eODjdu+NxpbipH9c2Xn3cP3AQNAlQFAEvyWcmax6VE2GF4uajDU9bTwfEKZgYIYtaoA1EyvJZy91/K2YBViAMiKLG9h2w1hc=\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Contract\", \"Customers value\", \"Churned value\", \"Charge cents\", \"Churned charge cents\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Contract\", type text}, {\"Customers value\", Int64.Type}, {\"Churned value\", Int64.Type}, {\"Charge cents\", Int64.Type}, {\"Churned charge cents\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Customers",
+            "expression": "SUM(Contracts[Customers value])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Churned customers",
+            "expression": "SUM(Contracts[Churned value])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Churn rate",
+            "expression": "DIVIDE([Churned customers],[Customers])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Churned monthly charges",
+            "expression": "SUM(Contracts[Churned charge cents])/100",
+            "formatString": "#,0.00"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "73a7bd2c1835caa32759",
+  "position": {
+    "x": 950,
+    "y": 16,
+    "z": 4000,
+    "height": 104,
+    "width": 290,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contracts"
+                    }
+                  },
+                  "Property": "Churned monthly charges"
+                }
+              },
+              "queryRef": "Contracts.Churned monthly charges",
+              "nativeQueryRef": "Churned monthly charges",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

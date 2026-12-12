@@ -1,0 +1,1 @@
+EVALUATE ROW("Customers",[Customers],"Churned customers",[Churned customers],"Churn rate",[Churn rate],"Churned monthly charges",[Churned monthly charges])
