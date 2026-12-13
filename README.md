@@ -28,7 +28,7 @@ A stratified holdout has 1,761 customers and 26.52% churn prevalence. The featur
 
 The held-out results describe a cross-sectional dataset. A real retention decision would require timestamped pre-outcome inputs, a forward validation period and a measured campaign outcome.
 
-Developed on 12 December 2026 with AI assistance. [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+Developed on 12 December 2026 with AI assistance.
 
 ## Power BI
 
