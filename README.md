@@ -35,3 +35,5 @@ Developed on 12 December 2026 with AI assistance. [Persian interview guide](INTE
 Open [TelecomRetention.pbip](powerbi/TelecomRetention.pbip) in standard Power BI Desktop. The report uses only aggregated contract KPIs. It displays no customer records or predicted scores.
 
 [The DAX verification query](powerbi/verify.dax) ran in standard Power BI Desktop and matched 7,043 customers, 1,869 churn labels, 26.54% observed churn, and 139,130.85 in associated monthly charges. The refreshed canvas displayed those KPI cards and two contract-level charts.
+
+View the [Contract retention screenshot](docs/screenshots/contract-retention.png) captured in Desktop.
